@@ -64,6 +64,11 @@ def main() -> None:
     # Write exactly the roast: no trailing newline, the judge reads
     # exactly the bytes in the file.
     output_path.write_text(ROAST, encoding="utf-8")
+    # Verify the write: a partial or altered file must fail loudly
+    # instead of silently entering a different line than the one above.
+    written = output_path.read_text(encoding="utf-8")
+    if written != ROAST:
+        raise SystemExit("entry.txt does not match the roast")
 
 
 if __name__ == "__main__":
